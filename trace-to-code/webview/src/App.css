@@ -1,0 +1,43 @@
+.container {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.trace-item {
+  padding: 8px;
+  margin-bottom: 5px;
+  border: 1px solid var(--vscode-widget-border);
+  background: var(--vscode-list-inactiveSelectionBackground);
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.trace-item:hover {
+  background: var(--vscode-list-hoverBackground);
+}
+
+.trace-label {
+  display: block;
+  font-weight: bold;
+  color: var(--vscode-errorForeground);
+}
+
+.trace-path {
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
+.primary-button {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  padding: 6px 12px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background: var(--vscode-button-hoverBackground);
+}

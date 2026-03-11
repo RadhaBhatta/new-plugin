@@ -1,0 +1,56 @@
+{
+  "name": "trace-to-code",
+  "displayName": "trace-to-code",
+  "description": "An extension that pulls OpenTelemetry traces directly into the editor.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": ["onView:traceView"],
+  "main": "./out/extension.js",
+  "contributes": {
+  "viewsContainers": {
+    "activitybar": [
+      {
+        "id": "trace-explorer",
+        "title": "Trace Explorer",
+        "icon": "$(search-stop)"
+      }
+    ]
+  },
+  "views": {
+    "trace-explorer": [
+      {
+        "type": "webview",
+        "id": "traceView",
+        "name": "Trace Navigator"
+      }
+    ]
+  }
+},
+
+
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build-webview": "cd webview && npm run build",
+    "build-all": "npm run build-webview && npm run compile",
+    "open-webview-dev": "cd webview && npm run dev"
+},
+  "devDependencies": {
+    "@types/vscode": "^1.110.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "esbuild": "^0.27.3",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
